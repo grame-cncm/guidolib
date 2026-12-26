@@ -53,7 +53,7 @@ GFontGL::GetExtent( const char * s, int inCharCount, float * outWidth, float * o
 
 // --------------------------------------------------------------
 void	
-GFontGL::GetExtent( unsigned char c, float * outWidth, float * outHeight, VGDevice * context ) const
+GFontGL::GetExtent( int c, float * outWidth, float * outHeight, VGDevice * context ) const
 {
 	float x1, y1, z1, x2, y2, z2;
 	char str[2];

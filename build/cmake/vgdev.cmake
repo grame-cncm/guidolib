@@ -46,8 +46,6 @@ if (GL)
 	set(GLDEV_PATH ${ENVIRONMENTS}/opengl/device)
 
 	message (STATUS "Include Open GL device. Use -DGL=no to change.")
-	# independent svg needs to be enabled with this device
-	set (GLDEFS "-DINDEPENDENTSVG" )
 	set (GL_SRC "${GLDEV_PATH}/*.cpp")
 	string (REPLACE .cpp .h GL_H ${GL_SRC})
 
@@ -59,32 +57,12 @@ if (GL)
 			message(STATUS "Using MSYS PKG_CONFIG_PATH $ENV{PKG_CONFIG_PATH}")
 		endif()
 		
-		pkg_search_module(GL "gl" REQUIRED)
-		if (GL_FOUND)
-			set(GLDEFS "${GL_CFLAGS}")
-			set(GLLINK "${GL_LDFLAGS}")
-			message (STATUS "Found gl ${GL_VERSION}")
-		endif()
-
-		pkg_search_module(FT "freetype2" REQUIRED)
-		if (FT_FOUND)
-			set(GLDEFS "${GLDEFS} ${FT_CFLAGS}")
-			set(GLLINK "${GLLINK} ${FT_LDFLAGS}")
-			message (STATUS "Found freetype2 ${FT_VERSION}")
-		endif()
-
-		pkg_search_module(FTGL "ftgl" REQUIRED)
-		if (FTGL_FOUND)
-			set(GLDEFS "${GLDEFS} ${FTGL_CFLAGS}")
-			set(GLLINK "${GLLINK} ${FTGL_LDFLAGS}")
-			message (STATUS "Found ftgl ${FTGL_VERSION}")
-		endif()
+		pkg_check_modules(GUIDO_GL REQUIRED IMPORTED_TARGET gl glu freetype2 ftgl)
 
 		set (VGDEV_SRC ${VGDEV_SRC} ${GL_SRC})
 		set (VGDEV_H   ${VGDEV_H}   ${GL_H})
 		set (VGDEV_PATH ${VGDEV_PATH} ${ENVIRONMENTS}/opengl/device)
-		set (DEFS "${DEFS} ${SGLDEFS}")
-		set (LINK "${LINK} ${SGLLINK}")
+		list(APPEND LINK PkgConfig::GUIDO_GL)
 
 	else()
 		message (WARNING "No pkg-config, cannot locate OpenGl required packages: skip OpenGl")
