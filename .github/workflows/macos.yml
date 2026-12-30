@@ -27,7 +27,10 @@ jobs:
 
       # Runs a set of commands using the runners shell
       - name: Install Qt
-        uses: jurplel/install-qt-action@v3
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          target: 'desktop'
 
       - name: Build Guidolib
         run: make -C build basic
