@@ -39,8 +39,6 @@ jobs:
           cmake --version
           make --version
           g++ --version
-          where cmake
-          where make
 
       - name: Build Guidolib
         run: make -C build basic
