@@ -39,7 +39,17 @@ jobs:
 
       - name: Get latest CMake and ninja
         uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: 3.31.6
 
+      - name: Show build environment
+        run: |
+          cmake --version
+          make --version
+          g++ --version
+          where cmake
+          where make
+    
       - name: Build Guidolib
         run: make -C build basic
 
